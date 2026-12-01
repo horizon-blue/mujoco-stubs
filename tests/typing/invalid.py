@@ -80,3 +80,16 @@ simulations.expanded(123)  # expect-error
 simulations.models = model  # expect-error
 wrong_expanded: NDArray[np.float64] = simulations.expanded("body_mass")  # expect-error
 wrong: NDArray[np.float64] | None = simulations.expanded("geom_rgba")  # expect-error
+
+
+# Named, explicitly typed buffers expose dtype mismatches in all four checkers.
+x: NDArray[np.float64] = np.zeros(2, dtype=np.float64)
+h: NDArray[np.float64] = np.eye(2, dtype=np.float64)
+g: NDArray[np.float64] = np.zeros(2, dtype=np.float64)
+x32: NDArray[np.float32] = np.zeros(2, dtype=np.float32)
+active64: NDArray[np.int64] = np.zeros(2, dtype=np.int64)
+# No bounds, linear constraints, or soft constraints for these calls.
+unconstrained = (None, None, None, None, None, None, None)
+mujoco.mju_QP(x32, None, None, None, h, g, *unconstrained)  # expect-error
+mujoco.mju_QP(x, None, active64, None, h, g, *unconstrained)  # expect-error
+mujoco.mju_QP(res=x, H=h, g=g)  # expect-error

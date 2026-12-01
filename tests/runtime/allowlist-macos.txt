@@ -63,6 +63,8 @@ mujoco\.sysid\.tests\.conftest
 mujoco\.sysid\.tests\.test_integration
 mujoco\.sysid\.tests\.test_model_modifier
 mujoco\.sysid\.tests\.test_parameter
+mujoco\.sysid\.tests\.test_report
+mujoco\.sysid\.tests\.test_residual
 mujoco\.sysid\.tests\.test_signal
 mujoco\.sysid\.tests\.test_timeseries
 mujoco\.sysid\.tests\.test_trajectory

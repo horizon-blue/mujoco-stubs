@@ -1,6 +1,6 @@
 # Copyright 2022 DeepMind Technologies Limited
 # SPDX-License-Identifier: Apache-2.0
-# Generated from MuJoCo 4.0.0 and modified for mujoco-stubs; see NOTICE.
+# Generated from MuJoCo 4.1.0 and modified for mujoco-stubs; see NOTICE.
 
 """
 Roll out open-loop trajectories from initial states, get subsequent states and sensor values.
@@ -82,13 +82,14 @@ def _ensure_2d(arg):
     ...
 def _ensure_3d(arg):
     ...
-def _infer_dimension(dim, value, **kwargs):
+def _infer_dimension(dim, value, *, infer_from_singleton = True, **kwargs):
     """
     Infers dimension `dim` given guess `value` from set of arrays.
     
       Args:
         dim: Dimension to be inferred.
-        value: Initial guess of inferred value (1: unknown).
+        value: Initial guess of inferred value.
+        infer_from_singleton: Whether a value of 1 may be replaced by an array size.
         **kwargs: List of arrays which should all have the same size (or 1) along
           dimension dim.
     

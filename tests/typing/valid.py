@@ -266,3 +266,30 @@ assert hits_with_normals[2].shape == (2, 1, 3)
 error = batch.SimulationError(np.array([0], dtype=np.int32), "example", ncall=2)
 assert_type(error.ids, NDArray[Any])
 assert error.ids.tolist() == [0]
+
+
+# Project (2, 1) onto x + y <= 1. The solver returns the active constraint
+# count and writes the minimizer, multipliers, and constraint states in place.
+solution: NDArray[np.float64] = np.zeros(2, dtype=np.float64)
+dual: NDArray[np.float64] = np.zeros(3, dtype=np.float64)
+active: NDArray[np.int32] = np.zeros(3, dtype=np.int32)
+active_count = mujoco.mju_QP(
+    res=solution,
+    dual=dual,
+    active=active,
+    work=None,
+    H=np.eye(2, dtype=np.float64),
+    g=np.array([-2.0, -1.0], dtype=np.float64),
+    lower=None,
+    upper=None,
+    A=np.array([[1.0, 1.0]], dtype=np.float64),
+    alower=None,
+    aupper=np.array([1.0], dtype=np.float64),
+    threshold=None,
+    compliance=None,
+)
+assert_type(active_count, int)
+assert active_count == 1
+np.testing.assert_allclose(solution, [1.0, 0.0], atol=1e-12)
+np.testing.assert_allclose(dual, [0.0, 0.0, 1.0], atol=1e-12)
+np.testing.assert_array_equal(active, [0, 0, 1])

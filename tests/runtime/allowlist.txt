@@ -41,6 +41,7 @@ mujoco\._enums\.mjtFont
 mujoco\._enums\.mjtFontScale
 mujoco\._enums\.mjtFrame
 mujoco\._enums\.mjtFramebuffer
+mujoco\._enums\.mjtFricMix
 mujoco\._enums\.mjtGain
 mujoco\._enums\.mjtGeom
 mujoco\._enums\.mjtGeomInertia
@@ -75,6 +76,7 @@ mujoco\._enums\.mjtSection
 mujoco\._enums\.mjtSensor
 mujoco\._enums\.mjtSleepPolicy
 mujoco\._enums\.mjtSleepState
+mujoco\._enums\.mjtSolMix
 mujoco\._enums\.mjtSolver
 mujoco\._enums\.mjtStage
 mujoco\._enums\.mjtState

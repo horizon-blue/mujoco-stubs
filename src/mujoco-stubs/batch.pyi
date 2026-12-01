@@ -1,6 +1,6 @@
 # Copyright 2026 DeepMind Technologies Limited
 # SPDX-License-Identifier: Apache-2.0
-# Generated from MuJoCo 4.0.0 and modified for mujoco-stubs; see NOTICE.
+# Generated from MuJoCo 4.1.0 and modified for mujoco-stubs; see NOTICE.
 
 """
 Many simulations of one model, stepped on a thread pool.
@@ -263,6 +263,7 @@ class Batch:
             'actuator_ctrllimited',
             'actuator_forcelimited',
             'eq_active0',
+            'flex_cellempty',
             'flex_centered',
             'flex_flatskin',
             'flex_rigid',
@@ -282,6 +283,7 @@ class Batch:
     @typing.overload
     def expand(
         self, name: typing.Literal[
+            'cam_distortion',
             'cam_intrinsic',
             'cam_sensorsize',
             'flex_rgba',
@@ -374,7 +376,6 @@ class Batch:
             'flex_radius',
             'flex_size',
             'flex_solimp',
-            'flex_solmix',
             'flex_solref',
             'flex_stiffness',
             'flex_vert',
@@ -393,7 +394,6 @@ class Batch:
             'geom_rbound',
             'geom_size',
             'geom_solimp',
-            'geom_solmix',
             'geom_solref',
             'geom_surfacevel',
             'geom_user',
@@ -551,6 +551,7 @@ class Batch:
             'flex_bendingadr',
             'flex_bvhadr',
             'flex_bvhnum',
+            'flex_celladr',
             'flex_cellnum',
             'flex_conaffinity',
             'flex_condim',
@@ -649,6 +650,7 @@ class Batch:
             'opt.disableactuator',
             'opt.disableflags',
             'opt.enableflags',
+            'opt.fricmix',
             'opt.integrator',
             'opt.iterations',
             'opt.jacobian',
@@ -656,6 +658,7 @@ class Batch:
             'opt.noslip_iterations',
             'opt.sdf_initpoints',
             'opt.sdf_iterations',
+            'opt.solmix',
             'opt.solver',
             'pair_dim',
             'pair_geom1',
@@ -754,6 +757,7 @@ class Batch:
             'actuator_ctrllimited',
             'actuator_forcelimited',
             'eq_active0',
+            'flex_cellempty',
             'flex_centered',
             'flex_flatskin',
             'flex_rigid',
@@ -773,6 +777,7 @@ class Batch:
     @typing.overload
     def expanded(
         self, name: typing.Literal[
+            'cam_distortion',
             'cam_intrinsic',
             'cam_sensorsize',
             'flex_rgba',
@@ -865,7 +870,6 @@ class Batch:
             'flex_radius',
             'flex_size',
             'flex_solimp',
-            'flex_solmix',
             'flex_solref',
             'flex_stiffness',
             'flex_vert',
@@ -884,7 +888,6 @@ class Batch:
             'geom_rbound',
             'geom_size',
             'geom_solimp',
-            'geom_solmix',
             'geom_solref',
             'geom_surfacevel',
             'geom_user',
@@ -1042,6 +1045,7 @@ class Batch:
             'flex_bendingadr',
             'flex_bvhadr',
             'flex_bvhnum',
+            'flex_celladr',
             'flex_cellnum',
             'flex_conaffinity',
             'flex_condim',
@@ -1140,6 +1144,7 @@ class Batch:
             'opt.disableactuator',
             'opt.disableflags',
             'opt.enableflags',
+            'opt.fricmix',
             'opt.integrator',
             'opt.iterations',
             'opt.jacobian',
@@ -1147,6 +1152,7 @@ class Batch:
             'opt.noslip_iterations',
             'opt.sdf_initpoints',
             'opt.sdf_iterations',
+            'opt.solmix',
             'opt.solver',
             'pair_dim',
             'pair_geom1',
