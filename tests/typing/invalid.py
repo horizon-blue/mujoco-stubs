@@ -28,6 +28,13 @@ data.bind_scalar(spec.key("initial"))  # expect-error
 spec.add_material(default="not a default")  # expect-error
 spec.worldbody.add_frame(default=spec.default)  # expect-error
 
+# The first positional argument to add_flex is now a default class.
+spec.add_flex("rope")  # expect-error
+spec.add_flex(passive=True)  # expect-error
+spec.worldbody.make_flex("rope", default="rope")  # expect-error
+spec.add_mesh(needhull="true")  # expect-error
+spec.add_tendon(tensionref="last")  # expect-error
+
 unhashable: Hashable = mujoco.MjContact()  # expect-error
 
 

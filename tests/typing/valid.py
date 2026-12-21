@@ -121,6 +121,33 @@ assert_type(frame_builder, mujoco.MjsFrame)
 assert_type(frame_builder.add_body(default=None), mujoco.MjsBody)
 assert_type(frame_builder.add_frame(default=None), mujoco.MjsFrame)
 
+# Both flex builders accept a default class and inherit its radius.
+flex_defaults = builder.add_default("rope", builder.default)
+flex_defaults.flex.radius = 0.01
+flex = builder.add_flex(flex_defaults, name="strand", ipc=True, adhesion=0.125)
+assert_type(flex, mujoco.MjsFlex)
+assert_type(flex.ipc, bool)
+assert flex.ipc and flex.adhesion == 0.125
+rope = builder.worldbody.make_flex(
+    "rope",
+    dim=1,
+    count=[2, 1, 1],
+    spacing=[0.1, 0.1, 0.1],
+    default=flex_defaults,
+    radius=None,
+    flatskin=None,
+    elastic2d=None,
+)
+assert_type(rope, mujoco.MjsFlex)
+assert rope.radius == flex.radius == flex_defaults.flex.radius
+
+mesh = builder.add_mesh(needhull=True)
+assert_type(mesh.needhull, bool)
+assert mesh.needhull
+tendon = builder.add_tendon(tensionref=mujoco.mjtTendonRef.mjTENREF_LAST)
+assert_type(tendon.tensionref, mujoco.mjtTendonRef)
+assert tendon.tensionref == mujoco.mjtTendonRef.mjTENREF_LAST
+
 contact = mujoco.MjContact()
 assert_type(contact.__hash__, None)
 assert contact.__hash__ is None

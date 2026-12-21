@@ -62,6 +62,7 @@ mujoco\.sysid\.tests
 mujoco\.sysid\.tests\.conftest
 mujoco\.sysid\.tests\.test_integration
 mujoco\.sysid\.tests\.test_model_modifier
+mujoco\.sysid\.tests\.test_optimize
 mujoco\.sysid\.tests\.test_parameter
 mujoco\.sysid\.tests\.test_report
 mujoco\.sysid\.tests\.test_residual
@@ -81,6 +82,9 @@ mujoco\.studio
 mujoco\.studio\.app
 mujoco\.studio\.app\.inputs
 mujoco\.studio\.app\.plugins
+mujoco\.studio\.batch
+mujoco\.studio\.batch_fields
+mujoco\.studio\.batch_source
 mujoco\.studio\.endpoints
 mujoco\.studio\.hot_reload
 mujoco\.studio\.hot_reload_utils
